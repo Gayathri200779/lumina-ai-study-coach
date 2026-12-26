@@ -809,8 +809,10 @@ export function createLuminaServer(overrides = {}) {
     ".md": "text/plain; charset=utf-8",
   };
   const PUBLIC_FILES = new Set([
-    "index.html", "login.html", "profile-setup.html", "dashboard.html", "subject.html",
-    "ai-study-assistant.html", "my-notes.html", "study-planner.html",
+    "index.html", "login.html", "reset-password.html", "auth-callback.html",
+    "profile-setup.html", "dashboard.html", "subject.html", "my-notes.html",
+    "study-planner.html", "ai-study-assistant.html", "flashcards.html", "quiz.html",
+    "mindmap.html", "ask-notes.html", "insights.html", "reminders.html",
   ]);
   const PUBLIC_DIRS = ["css/", "js/", "vendor/", "assets/"];
 
