@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Verifying your account · Lumina AI Study Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
+</head>
+<body class="lumina-app">
+<main class="auth-page">
+  <div class="auth-shell" style="grid-template-columns:1fr;max-width:560px">
+    <section class="auth-form" style="text-align:center">
+      <div style="font-size:2.4rem" aria-hidden="true">🌿</div>
+      <h1 id="cbTitle">Verifying your email…</h1>
+      <p id="cbText" class="small" style="color:var(--muted)">One moment while we activate your Lumina account.</p>
+      <div id="cbMessage" class="notice" hidden role="status"></div>
+      <div id="cbActions" style="margin-top:16px" hidden>
+        <a class="btn primary" href="login.html">Go to sign in</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
+<script>
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+
+  function fail(text) {
+    $("cbTitle").textContent = "We couldn't verify that link";
+    $("cbText").textContent = text;
+    $("cbActions").hidden = false;
+  }
+
+  async function start() {
+    try {
+      await Lumina.init();
+    } catch (err) {
+      fail(err.message || "Lumina is not configured yet.");
+      return;
+    }
+    const client = Lumina.client();
+    if (client.auth.onAuthStateChange) {
+      client.auth.onAuthStateChange((event, session) => {
+        if (event === "SIGNED_IN" && session) {
+          setTimeout(() => location.replace("profile-setup.html"), 300);
+        }
+      });
+    }
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    const query = new URLSearchParams(location.search);
+    const errText = hash.get("error_description") || query.get("error_description") || hash.get("error") || query.get("error");
+    if (errText) {
+      fail(decodeURIComponent(String(errText).replace(/\+/g, " ")));
+      return;
+    }
+    let session = null;
+    try { session = await Lumina.getSession(); } catch (e) { /* handled below */ }
+    if (session && session.user) {
+      const next = query.get("next");
+      const target = next && /^[a-z0-9._-]+(\.html)?(\?.*)?$/i.test(next) ? next : "profile-setup.html";
+      $("cbTitle").textContent = "Email verified!";
+      $("cbText").textContent = "Your account is ready. Taking you to Lumina…";
+      location.replace(target);
+      return;
+    }
+    // Give detectSessionInUrl a brief moment to finish parsing the fragment.
+    setTimeout(async () => {
+      try { session = await Lumina.getSession(); } catch (e) { session = null; }
+      if (session && session.user) {
+        location.replace("profile-setup.html");
+      } else {
+        fail("This confirmation link is invalid or has expired. Try signing in, or sign up again to get a new verification email.");
+      }
+    }, 1200);
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>
