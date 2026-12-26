@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Quiz · Lumina</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
+</head>
+<body>
+<main class="lumina-page">
+  <header class="page-head"><div><span class="eyebrow">Practice & feedback</span><h1>AI Quiz Generator</h1><p class="muted small">Generate multiple-choice quizzes, answer them and save every attempt with explanations.</p></div><div class="row-end"><a class="btn btn-sm btn-soft" href="insights.html">Progress insights</a><a class="btn btn-sm btn-soft" href="dashboard.html">Dashboard</a></div></header>
+  <section class="bento">
+    <article class="bento-card span-5 glass">
+      <h2 class="section-title">Create a quiz</h2>
+      <div class="field"><label for="qSubject">Subject</label><select class="input" id="qSubject"></select></div>
+      <div class="field"><label for="qTopic">Topic <span class="muted">(optional)</span></label><input class="input" id="qTopic" maxlength="160" placeholder="e.g. Fractions"/></div>
+      <div class="field"><label for="qCount">Questions</label><select class="input" id="qCount"><option>3</option><option selected>5</option><option>8</option><option>10</option></select></div>
+      <div class="device-note">The topic and your notes are sent to Gemini only when you generate. Questions and explanations come from Gemini, not hard-coded samples.</div>
+      <div class="row-end" style="margin-top:12px"><button class="btn btn-primary" id="genQuizBtn" type="button">Generate quiz</button></div>
+      <div class="notice" id="quizNotice" hidden style="margin-top:10px"></div>
+    </article>
+    <article class="bento-card span-7">
+      <div class="row-between"><h2 class="section-title" id="quizTitle">Quiz player</h2><span class="badge badge-soft" id="quizBadge" hidden></span></div>
+      <div id="quizArea"><div class="empty-state"><span>📝</span><h3>No quiz open</h3><p>Generate a new quiz or pick one from your saved quizzes.</p></div></div>
+    </article>
+    <article class="bento-card span-6"><h2 class="section-title">Saved quizzes</h2><div id="quizList" class="list-stack" style="margin-top:10px"></div></article>
+    <article class="bento-card span-6"><h2 class="section-title">Recent attempts</h2><div id="attemptList" class="list-stack" style="margin-top:10px"></div></article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script><script src="js/lumina.js"></script><script src="js/ui.js"></script><script src="js/quiz-page.js"></script>
+</body>
+</html>
