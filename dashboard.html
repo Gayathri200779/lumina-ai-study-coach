@@ -1,163 +1,105 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eefdef">
-  <title>Lumina AI Study Coach</title>
-  <link rel="stylesheet" href="./dashboard.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dashboard · Lumina AI Study Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
 </head>
 <body>
-  <header class="navbar">
-    <a href="dashboard.html" class="logo">🌿 Lumina AI</a>
-
-    <nav class="nav-links" aria-label="Main navigation">
-      <a href="dashboard.html" class="active" aria-current="page">Home</a>
-    </nav>
-
-    <div class="nav-icons">
-      <div class="avatar-menu">
-        <button class="avatar" id="avatarToggle" type="button"
-          aria-label="Open profile menu" aria-expanded="false"
-          aria-controls="avatarDropdown">👤</button>
-        <div class="avatar-dropdown" id="avatarDropdown">
-          <a href="profile-setup.html">Edit Profile</a>
-        </div>
-      </div>
+<main class="lumina-page">
+  <header class="page-head">
+    <div>
+      <span class="eyebrow">Your study space</span>
+      <h1 id="greeting">Welcome back</h1>
+      <p class="muted small" id="greetingSub">Loading your progress…</p>
+    </div>
+    <div class="row-end">
+      <a class="btn btn-soft" href="profile-setup.html">Profile &amp; subjects</a>
+      <a class="btn btn-primary" href="study-planner.html">Plan my week</a>
     </div>
   </header>
 
-  <main class="container">
+  <section class="bento" aria-label="Study overview">
+    <article class="bento-card span-3 glass">
+      <span class="stat-label">Subjects</span>
+      <div class="stat-big" id="statSubjects">–</div>
+      <p class="small muted" id="dailyTarget">Daily goal</p>
+    </article>
+    <article class="bento-card span-3">
+      <span class="stat-label">Notes saved</span>
+      <div class="stat-big" id="statNotes">–</div>
+      <a class="link-btn small" href="my-notes.html">Open notes →</a>
+    </article>
+    <article class="bento-card span-3">
+      <span class="stat-label">Cards due</span>
+      <div class="stat-big" id="statDue">–</div>
+      <a class="link-btn small" href="flashcards.html">Review now →</a>
+    </article>
+    <article class="bento-card span-3">
+      <span class="stat-label">Planner done</span>
+      <div class="stat-big" id="statPlan">–</div>
+      <a class="link-btn small" href="study-planner.html">Open planner →</a>
+    </article>
 
-    <!-- Welcome -->
-    <section class="welcome">
-      <p class="eyebrow">YOUR PERSONAL LEARNING SPACE</p>
-      <h1>Welcome back, <span id="welcomeName">Learner</span>! 🌱</h1>
-      <p>What would you like to learn today?</p>
-    </section>
-
-    <!-- Profile Information -->
-    <section class="info-bar" aria-label="Study profile">
-      <div class="info-item" id="currentCourse">🎓 Your Degree</div>
-      <div class="info-item" id="currentSemester">📚 Current Semester: Not set</div>
-      <div class="info-item" id="subjectCount">📝 Subjects: 0</div>
-    </section>
-
-    <!-- Start Learning -->
-    <section class="section-block start-learning" id="subjectsSection">
-      <div class="section-heading">
+    <article class="bento-card span-8">
+      <div class="row-between">
         <div>
-          <p class="eyebrow">YOUR FIRST STEP</p>
-          <h2>Start Learning</h2>
-          <p>Choose a subject you want to study today.</p>
+          <span class="eyebrow">Subjects</span>
+          <h2 class="section-title">Your learning progress</h2>
         </div>
+        <a class="btn btn-sm btn-soft" href="profile-setup.html">Add subject</a>
       </div>
+      <div id="subjectGrid" class="card-grid" style="margin-top:14px"></div>
+    </article>
 
-      <div class="subject-grid" id="subjectGrid">
-        <div class="empty-state">
-          <span>📚</span>
-          <p>Your subjects will appear here after you complete your profile.</p>
-        </div>
+    <article class="bento-card span-4 glass">
+      <div class="row-between">
+        <h2 class="section-title">Today</h2>
+        <a class="link-btn small" href="study-planner.html">All</a>
       </div>
-
-      <a class="primary-link" href="profile-setup.html">
-        Manage My Subjects →
-      </a>
-    </section>
-
-    <!-- AI Learning Tools -->
-    <section class="section-block" id="aiLearningSection">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">YOUR AI STUDY COMPANION</p>
-          <h2>AI Learning Tools</h2>
-          <p>Understand difficult topics and turn your study material into short revision notes.</p>
-        </div>
+      <div id="todayList" class="list-stack" style="margin-top:10px"></div>
+      <div class="divider-line"></div>
+      <div class="row-between">
+        <h3 class="section-title" style="font-size:1rem">Reminders</h3>
+        <a class="link-btn small" href="reminders.html">Manage</a>
       </div>
+      <div id="reminderList" class="list-stack" style="margin-top:8px"></div>
+    </article>
 
-      <div class="ai-tool-card">
-        <div class="ai-tool-content">
-
-          <div class="ai-tool-title">
-            <span class="tool-icon">🧠</span>
-            <h3>AI Study Assistant</h3>
-          </div>
-
-          <p>
-            One place for two study helpers: understand difficult concepts
-            with simple explanations, or turn your study material into
-            concise revision notes.
-          </p>
-
-          <div class="tool-features">
-            <span class="feature-chip">💡 Concept Explainer</span>
-            <span class="feature-chip">✨ Notes Summarizer</span>
-          </div>
-
-        </div>
-
-        <a href="ai-study-assistant.html" class="ai-open-button">
-          Open AI Study Assistant →
-        </a>
+    <article class="bento-card span-4">
+      <span class="eyebrow">AI tools</span>
+      <h2 class="section-title">Study smarter</h2>
+      <div class="chip-list" style="margin-top:10px">
+        <a class="chip" href="ai-study-assistant.html">💬 Explain &amp; summarize</a>
+        <a class="chip" href="flashcards.html">🃏 Flashcards</a>
+        <a class="chip" href="quiz.html">📝 Quiz generator</a>
+        <a class="chip" href="mindmap.html">🗺️ Mind maps</a>
+        <a class="chip" href="ask-notes.html">📄 Ask your notes</a>
+        <a class="chip" href="insights.html">📈 Insights &amp; weak topics</a>
       </div>
-    </section>
+    </article>
 
-    <!-- My Study Space -->
-    <section class="section-block" id="studySpaceSection">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">KEEP EVERYTHING ORGANIZED</p>
-          <h2>My Study Space</h2>
-          <p>Your notes and study schedule, together in one place.</p>
-        </div>
+    <article class="bento-card span-4">
+      <div class="row-between">
+        <h2 class="section-title">Recent notes</h2>
+        <a class="link-btn small" href="my-notes.html">New note</a>
       </div>
+      <div id="recentNotes" class="list-stack" style="margin-top:10px"></div>
+    </article>
 
-      <div class="tools-grid tools-grid-two">
-
-        <a href="my-notes.html" class="tool-card">
-          <span class="tool-icon">📝</span>
-          <h3>My Notes</h3>
-          <p>Keep your study notes organized and easy to revisit.</p>
-          <span class="open-link">Open my notes →</span>
-        </a>
-
-        <a href="study-planner.html" class="tool-card">
-          <span class="tool-icon">📅</span>
-          <h3>Study Planner</h3>
-          <p>Organize tasks and plan your study time.</p>
-          <span class="open-link">Plan my studies →</span>
-        </a>
-
-      </div>
-    </section>
-
-    <!-- My Learning Progress -->
-    <section class="section-block" id="progressSection">
-      <div class="section-heading">
-        <div>
-          <p class="eyebrow">EVERY STEP COUNTS</p>
-          <h2>My Learning Progress</h2>
-          <p>Track each subject in the way that works for you.</p>
-        </div>
-      </div>
-
-      <div class="progress-panel progress-panel-compact">
-        <div id="subjectProgressList" class="subject-progress-list">
-          <p class="progress-empty">Loading your subjects...</p>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="footer-logo">🌿 Lumina AI</div>
-    <p class="footer-text">
-      Supporting your learning journey, one step at a time.
-    </p>
-  </footer>
-
-  <script src="./demo-data.js"></script>
-  <script src="./dashboard.js"></script>
+    <article class="bento-card span-4 glass">
+      <span class="eyebrow">Focus</span>
+      <h2 class="section-title" id="insightTitle">Weak topics</h2>
+      <p class="small muted" id="insightText">Take a quiz and Lumina will highlight topics to revise.</p>
+      <a class="btn btn-sm btn-soft" href="insights.html">View insights</a>
+    </article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/dashboard-page.js"></script>
 </body>
 </html>
