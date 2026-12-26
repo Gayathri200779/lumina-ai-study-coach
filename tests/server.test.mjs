@@ -92,12 +92,23 @@ test("server exposes the public login shell and protects AI endpoints", async ()
     assert.equal(config.status, 503);
     assert.equal((await config.json()).code, "supabase_not_configured");
 
-    const chat = await fetch(base + "/api/chat", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ mode: "explain", text: "Teach me cells" }),
-    });
-    assert.equal(chat.status, 401);
+    const savedUrl = process.env.SUPABASE_URL;
+    const savedKey = process.env.SUPABASE_ANON_KEY;
+    process.env.SUPABASE_URL = "https://example.supabase.co";
+    process.env.SUPABASE_ANON_KEY = "test-anon-key";
+    try {
+      const chat = await fetch(base + "/api/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ mode: "explain", text: "Teach me cells" }),
+      });
+      assert.equal(chat.status, 401);
+    } finally {
+      if (savedUrl === undefined) delete process.env.SUPABASE_URL;
+      else process.env.SUPABASE_URL = savedUrl;
+      if (savedKey === undefined) delete process.env.SUPABASE_ANON_KEY;
+      else process.env.SUPABASE_ANON_KEY = savedKey;
+    }
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }
