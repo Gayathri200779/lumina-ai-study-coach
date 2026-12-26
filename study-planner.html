@@ -1,156 +1,74 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Study Planner | Lumina AI Study Coach</title>
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="study-planner.css">
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Study Planner · Lumina AI Study Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
 </head>
 <body>
-    <header class="top-header">
-        <a href="index.html" class="brand">
-            <span class="brand-icon">🌿</span>
-            <span>Lumina AI <small>Study Coach</small></span>
-        </a>
+<main class="lumina-page">
+  <header class="page-head">
+    <div>
+      <span class="eyebrow">Plan your week</span>
+      <h1>Study Planner</h1>
+      <p class="muted small">Add your own activities or let AI build a balanced weekly plan from your subjects, goals and study time. Suggested plans stay editable until you accept them.</p>
+    </div>
+    <div class="row-end"><span class="badge badge-soft" id="planWeekBadge">This week</span></div>
+  </header>
 
-        <a href="dashboard.html" class="back-link">← Back to Home</a>
-    </header>
+  <section class="bento">
+    <article class="bento-card span-5 glass">
+      <h2 class="section-title">Add an activity</h2>
+      <form id="plannerForm" style="margin-top:12px">
+        <div class="field"><label for="itemTitle">Activity</label><input class="input" id="itemTitle" maxlength="300" required placeholder="e.g. Revise photosynthesis"/></div>
+        <div class="row">
+          <div class="field grow"><label for="itemSubject">Subject</label><input class="input" id="itemSubject" list="subjectOptions" placeholder="e.g. Biology"/></div>
+          <div class="field"><label for="itemCategory">Type</label><select class="input" id="itemCategory"><option>Study</option><option>Revision</option><option>Assignment</option><option>Exam</option><option>Other</option></select></div>
+        </div>
+        <datalist id="subjectOptions"></datalist>
+        <div class="field"><label for="itemDate">Date</label><input class="input" id="itemDate" type="date" required/></div>
+        <div class="field"><label for="itemDescription">Notes (optional)</label><textarea class="input" id="itemDescription" rows="2" maxlength="2000"></textarea></div>
+        <div class="row-end"><button class="btn btn-soft" type="submit" id="addItemBtn">Add to planner</button></div>
+      </form>
+    </article>
 
-    <main class="planner-container">
-        <section class="page-heading">
-            <p class="eyebrow">YOUR PERSONAL PLANNER</p>
-            <h1>Study Planner</h1>
-            <p>Keep your studies, assignments, exams, and events organised in one place.</p>
-        </section>
+    <article class="bento-card span-7">
+      <div class="row-between" style="flex-wrap:wrap;gap:10px">
+        <div><h2 class="section-title">AI personalised weekly plan</h2><p class="small muted" style="margin:4px 0 0">Uses your profile subjects, goals and daily study time. Nothing is saved until you accept.</p></div>
+        <button class="btn btn-primary" type="button" id="generatePlanBtn">✨ Generate plan</button>
+      </div>
+      <div class="row" style="margin-top:12px;flex-wrap:wrap;gap:12px">
+        <div class="field grow" style="margin:0"><label for="weekStart">Week starting</label><input class="input" id="weekStart" type="date"/></div>
+        <div class="field grow" style="margin:0"><label for="minutesPerDay">Minutes available per day</label><input class="input" id="minutesPerDay" type="number" min="15" max="720" step="5" value="60"/></div>
+      </div>
+      <div id="planNotice" class="notice" hidden style="margin-top:12px"></div>
+      <div id="planPreview" hidden style="margin-top:14px">
+        <div class="divider-line"></div>
+        <div class="row-between"><strong id="planSummary"></strong><span class="badge badge-warn">Draft · not saved</span></div>
+        <div id="planItems" class="list-stack" style="margin-top:10px"></div>
+        <div class="row-end" style="margin-top:12px">
+          <button class="btn btn-ghost" type="button" id="discardPlanBtn">Discard</button>
+          <button class="btn btn-primary" type="button" id="acceptPlanBtn">Accept &amp; add to planner</button>
+        </div>
+      </div>
+    </article>
 
-        <section class="summary-grid" aria-label="Activity progress">
-            <article class="summary-card">
-                <span class="summary-icon">📚</span>
-                <div>
-                    <p>Total Items</p>
-                    <h2 id="totalCount">0</h2>
-                </div>
-            </article>
-
-            <article class="summary-card">
-                <span class="summary-icon">✅</span>
-                <div>
-                    <p>Completed</p>
-                    <h2 id="completedCount">0</h2>
-                </div>
-            </article>
-
-            <article class="summary-card">
-                <span class="summary-icon">🌱</span>
-                <div>
-                    <p>Pending</p>
-                    <h2 id="pendingCount">0</h2>
-                </div>
-            </article>
-        </section>
-
-        <section class="panel form-panel">
-            <div class="panel-heading">
-                <div>
-                    <p class="eyebrow">PLAN SOMETHING</p>
-                    <h2>Add an Activity</h2>
-                    <p>Add any study task or academic event using this form.</p>
-                </div>
-                <span class="heading-icon">✏️</span>
-            </div>
-
-            <form id="unifiedForm" class="form-grid">
-                <div class="form-group full-width">
-                    <label for="unifiedTitle">ToDo <span class="required">*</span></label>
-                    <input
-                        type="text"
-                        id="unifiedTitle"
-                        placeholder="e.g. Prepare for Computer Science exam"
-                        required
-                        maxlength="120"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="unifiedType">Category <span class="required">*</span></label>
-                    <input
-                        type="text"
-                        id="unifiedType"
-                        placeholder="e.g. Exam, Assignment, Hackathon"
-                        list="categorySuggestions"
-                        required
-                        maxlength="50"
-                    >
-                    <datalist id="categorySuggestions">
-                        <option value="Exam"></option>
-                        <option value="Assignment"></option>
-                        <option value="Project"></option>
-                        <option value="Seminar"></option>
-                        <option value="Study"></option>
-                        <option value="Revision"></option>
-                        <option value="Presentation"></option>
-                        <option value="Workshop"></option>
-                        <option value="Class"></option>
-                        <option value="Deadline"></option>
-                    </datalist>
-                </div>
-
-                <div class="form-group">
-                    <label for="unifiedSubject">Subject <span class="optional">(Optional)</span></label>
-                    <input
-                        type="text"
-                        id="unifiedSubject"
-                        placeholder="e.g. Computer Vision"
-                        maxlength="80"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="unifiedDate">Date <span class="optional">(Optional)</span></label>
-                    <input type="date" id="unifiedDate">
-                </div>
-
-                <div class="form-group full-width">
-                    <label for="unifiedDescription">Description <span class="optional">(Optional)</span></label>
-                    <textarea
-                        id="unifiedDescription"
-                        rows="3"
-                        placeholder="Add any details or reminders..."
-                        maxlength="500"
-                    ></textarea>
-                </div>
-
-                <div class="form-actions full-width">
-                    <button type="submit" class="primary-button">+ Add Activity</button>
-                    <button type="reset" class="secondary-button">Clear Form</button>
-                </div>
-            </form>
-        </section>
-
-        <section class="panel activities-panel">
-            <div class="activities-heading">
-                <div>
-                    <p class="eyebrow">YOUR ORGANISATION SPACE</p>
-                    <h2>My Activities</h2>
-                    <p>Your activities will be organised by category automatically.</p>
-                </div>
-                <span id="eventTotal" class="item-count">0 items</span>
-            </div>
-
-            <div id="eventCategories" class="event-categories"></div>
-        </section>
-
-        <footer class="page-footer">
-            <p>🌿 Small steps every day lead to big achievements.</p>
-        </footer>
-    </main>
-
-    <script src="./demo-data.js"></script>
-    <script src="study-planner.js"></script>
+    <article class="bento-card span-12" id="weekCard">
+      <div class="row-between" style="flex-wrap:wrap;gap:10px">
+        <div><h2 class="section-title" id="weekTitle">Your week</h2><p class="small muted" id="weekSubtitle" style="margin:4px 0 0"></p></div>
+        <button class="btn btn-sm btn-ghost" type="button" id="prevWeekBtn">← Previous</button>
+        <button class="btn btn-sm btn-ghost" type="button" id="nextWeekBtn">Next →</button>
+        <button class="btn btn-sm btn-soft" type="button" id="thisWeekBtn">This week</button>
+      </div>
+      <div class="week-grid" id="weekGrid" style="margin-top:14px"></div>
+    </article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/planner-page.js"></script>
 </body>
 </html>
