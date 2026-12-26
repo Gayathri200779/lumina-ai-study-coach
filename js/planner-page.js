@@ -108,7 +108,6 @@
       LuminaUI.setBusy(btn, true, "Adding…");
       try {
         await Lumina.savePlannerItem({
-          id: ctx.user.id,
           title,
           subject: $("itemSubject").value.trim() || subjects[0] || "General",
           category: $("itemCategory").value || "Study",
