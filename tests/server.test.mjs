@@ -110,6 +110,8 @@ test("server exposes the public login shell and protects AI endpoints", async ()
       else process.env.SUPABASE_URL = savedUrl;
       if (savedKey === undefined) delete process.env.SUPABASE_ANON_KEY;
       else process.env.SUPABASE_ANON_KEY = savedKey;
+      if (savedAiKey === undefined) delete process.env.LUMINA_API_KEY;
+      else process.env.LUMINA_API_KEY = savedAiKey;
     }
   } finally {
     await new Promise((resolve) => server.close(resolve));
