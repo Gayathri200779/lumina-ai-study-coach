@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>AI Mind Map · Lumina</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/><link href="css/app.css" rel="stylesheet"/></head>
+<body>
+<main class="lumina-page">
+  <header class="page-head"><div><span class="eyebrow">Visual thinking</span><h1>AI Mind Map Generator</h1><p class="muted small">Turn a topic into an interactive mind map. Click any branch to expand or collapse it.</p></div><div class="row-end"><a class="btn btn-sm btn-soft" href="dashboard.html">Dashboard</a></div></header>
+  <section class="bento">
+    <article class="bento-card span-4 glass">
+      <h2 class="section-title">Generate a map</h2>
+      <div class="field"><label for="mmSubject">Subject</label><select class="input" id="mmSubject"></select></div>
+      <div class="field"><label for="mmTopic">Topic</label><input class="input" id="mmTopic" maxlength="160" placeholder="e.g. Photosynthesis"/></div>
+      <div class="device-note">The topic is sent to Gemini when you generate. Generated maps are saved privately to your account.</div>
+      <div class="row-end" style="margin-top:12px"><button class="btn btn-primary" id="genMmBtn" type="button">Generate mind map</button></div>
+      <div class="notice" id="mmNotice" hidden style="margin-top:10px"></div>
+      <h2 class="section-title" style="margin-top:18px">Saved maps</h2>
+      <div id="mmList" class="list-stack" style="margin-top:8px"></div>
+    </article>
+    <article class="bento-card span-8">
+      <div class="row-between"><h2 class="section-title" id="mmTitle">Mind map</h2><span class="badge badge-soft" id="mmMeta" hidden></span></div>
+      <div id="mmArea" class="mindmap-root" style="margin-top:12px"><div class="empty-state"><span>🧠</span><h3>No mind map open</h3><p>Generate one from a topic or open a saved mind map.</p></div></div>
+    </article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script><script src="js/lumina.js"></script><script src="js/ui.js"></script><script src="js/mindmap-page.js"></script>
+</body></html>

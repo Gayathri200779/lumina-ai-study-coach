@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Ask Your Notes · Lumina</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/><link href="css/app.css" rel="stylesheet"/></head>
+<body>
+<main class="lumina-page">
+  <header class="page-head"><div><span class="eyebrow">Grounded in your PDFs</span><h1>Ask Your Notes</h1><p class="muted small">Ask questions about your own uploaded PDF notes. Answers come from Gemini using only the text of your selected documents.</p></div><div class="row-end"><a class="btn btn-sm btn-soft" href="subject.html">Upload materials</a><a class="btn btn-sm btn-soft" href="dashboard.html">Dashboard</a></div></header>
+  <section class="bento">
+    <article class="bento-card span-5 glass">
+      <div class="row-between"><h2 class="section-title">Your searchable PDFs</h2><a class="btn btn-sm btn-soft" href="subject.html">+ Upload</a></div>
+      <p class="small muted" style="margin:6px 0 10px">Select up to 8 documents to search. PDFs must be uploaded in a subject workspace so their text is extracted.</p>
+      <div id="anList" class="list-stack"></div>
+      <div class="field" style="margin-top:14px"><label for="anQuestion">Your question</label><textarea class="input" id="anQuestion" rows="5" maxlength="1000" placeholder="e.g. What are the main stages of mitosis according to this chapter?"></textarea></div>
+      <div class="device-note">Only the extracted text of the selected documents is sent to Gemini for this question.</div>
+      <div class="row-end" style="margin-top:12px"><button class="btn btn-ghost" id="anClearBtn" type="button">Clear</button><button class="btn btn-primary" id="anAskBtn" type="button">Ask from my notes</button></div>
+      <div class="notice" id="anNotice" hidden style="margin-top:10px"></div>
+    </article>
+    <article class="bento-card span-7">
+      <div class="row-between"><h2 class="section-title">Answer</h2><div class="row-end" style="gap:6px"><button class="btn btn-sm btn-ghost" id="anCopyBtn" type="button" hidden>Copy</button><button class="btn btn-sm btn-soft" id="anSaveBtn" type="button" hidden>Save as note</button></div></div>
+      <div id="anAnswer" style="margin-top:12px"><div class="empty-state"><span>📄</span><h3>Ask a question</h3><p>Pick your PDFs, ask a question, and see an answer grounded in your material with source references.</p></div></div>
+    </article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script><script src="js/lumina.js"></script><script src="js/ui.js"></script><script src="js/ask-notes-page.js"></script>
+</body></html>
