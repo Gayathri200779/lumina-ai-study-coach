@@ -3,280 +3,106 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Profile Setup - Lumina AI Coach</title>
+<title>Profile &amp; Subjects · Lumina AI Study Coach</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="profile-setup.css" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
 </head>
 <body>
-
-<div class="bg-blob blob-1"></div>
-<div class="bg-blob blob-2"></div>
-
-<header class="header">
-  <div class="logo">
-    <span class="logo-mark">🌿</span>
-    <span>Lumina AI Coach</span>
-  </div>
-</header>
-
-<main class="card">
-  <div class="progress-track">
-    <div class="progress-step done">
-      <span class="dot"></span>
-      <span class="step-label">Account</span>
+<main class="lumina-page">
+  <div class="page-head">
+    <div>
+      <p class="eyebrow">YOUR STUDY PROFILE</p>
+      <h1>Profile &amp; subjects</h1>
+      <p class="muted">Lumina uses this to personalise your planner, flashcards, quizzes and insights.</p>
     </div>
-    <div class="progress-line filled"></div>
-    <div class="progress-step active">
-      <span class="dot"></span>
-      <span class="step-label">Profile</span>
-    </div>
-    <div class="progress-line"></div>
-    <div class="progress-step">
-      <span class="dot"></span>
-      <span class="step-label">Dashboard</span>
-    </div>
+    <a class="btn btn-ghost" href="dashboard.html">← Dashboard</a>
   </div>
 
-  <div class="card-header">
-    <h2>Complete your profile</h2>
-    <p>Tell us a few things about your studies so Lumina can personalize your learning experience.</p>
+  <div class="bento">
+    <section class="bento-card span-8">
+      <div id="profileStatus" class="notice" hidden></div>
+      <form id="profileForm" class="list-stack" novalidate>
+        <div class="two-col">
+          <label class="field">
+            <span>Full name</span>
+            <input class="input" id="fullName" autocomplete="name" maxlength="120" placeholder="e.g. Gayathri" required/>
+          </label>
+          <label class="field">
+            <span>Email (account)</span>
+            <input class="input" id="accountEmail" readonly type="email"/>
+          </label>
+          <label class="field">
+            <span>Degree / course</span>
+            <input class="input" id="course" maxlength="160" placeholder="e.g. B.Sc. Computer Science" required/>
+          </label>
+          <label class="field">
+            <span>Current semester</span>
+            <select class="input" id="semester">
+              <option value="">Not set</option>
+              <option value="1">Semester 1</option>
+              <option value="2">Semester 2</option>
+              <option value="3">Semester 3</option>
+              <option value="4">Semester 4</option>
+              <option value="5">Semester 5</option>
+              <option value="6">Semester 6</option>
+              <option value="7">Semester 7</option>
+              <option value="8">Semester 8</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>Study time per day (minutes)</span>
+            <input class="input" id="dailyMinutes" min="5" max="720" step="5" type="number" value="60"/>
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Subjects</span>
+          <div class="row">
+            <input class="input grow" id="subjectInput" maxlength="120" placeholder="Type a subject and press Add or Enter"/>
+            <button class="btn btn-soft" id="addSubjectBtn" type="button">Add subject</button>
+          </div>
+          <div class="chip-list" id="subjectChips"></div>
+          <p class="small muted">Click a chip to remove it. Subjects are saved to your private account.</p>
+        </div>
+
+        <div class="field">
+          <span>Learning goals (choose up to 3)</span>
+          <div class="card-grid" id="goalGrid">
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="understand"/> Deep understanding</label>
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="exams"/> Exam preparation</label>
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="practice"/> Regular practice</label>
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="revision"/> Faster revision</label>
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="notes"/> Better notes</label>
+            <label class="checkbox-row"><input type="checkbox" name="goals" value="confidence"/> Confidence building</label>
+          </div>
+        </div>
+
+        <div class="row-end">
+          <button class="btn btn-primary" id="saveProfileBtn" type="submit">Save profile</button>
+          <a class="btn btn-ghost" href="dashboard.html">Cancel</a>
+        </div>
+      </form>
+    </section>
+
+    <aside class="bento-card span-4">
+      <h2 class="section-title">Account &amp; privacy</h2>
+      <p class="small muted">Your profile, subjects, notes, planner, uploads and AI study sets are stored in your private Supabase account and protected by row-level security. Only you can read them after signing in.</p>
+      <hr class="divider-line"/>
+      <p class="small"><strong>Signed in as</strong><br/><span id="accountEmailSide" class="muted">—</span></p>
+      <div class="spacer"></div>
+      <div class="list-stack">
+        <a class="btn btn-soft" href="reminders.html">🔔 Revision reminders</a>
+        <a class="btn btn-soft" href="insights.html">📈 Learning insights</a>
+        <button class="btn btn-ghost" id="signOutBtn" type="button">↩︎ Sign out</button>
+      </div>
+      <hr class="divider-line"/>
+      <p class="small muted">AI features send your chosen topic, notes or question to Gemini through Lumina's server. Your API key never reaches the browser.</p>
+    </aside>
   </div>
-
-  <form id="profileForm">
-
-    <!-- Name -->
-    <div class="field">
-      <label for="fullName"><span class="icon-badge">🌱</span>Name</label>
-      <input id="fullName" name="fullName" placeholder="Enter your name" required type="text"/>
-    </div>
-
-    <!-- Degree -->
-    <div class="field">
-      <label for="course"><span class="icon-badge">🎓</span>Degree</label>
-      <input id="course" name="course" placeholder="Enter your degree" required type="text"/>
-    </div>
-
-    <!-- Year & Semester -->
-    <div class="section">
-      <label><span class="icon-badge">📅</span>Year &amp; Semester</label>
-      <div class="sem-grid" id="semesterGrid">
-        <button class="sem-btn" data-val="1" type="button">Sem 1</button>
-        <button class="sem-btn" data-val="2" type="button">Sem 2</button>
-        <button class="sem-btn" data-val="3" type="button">Sem 3</button>
-        <button class="sem-btn" data-val="4" type="button">Sem 4</button>
-        <button class="sem-btn" data-val="5" type="button">Sem 5</button>
-        <button class="sem-btn" data-val="6" type="button">Sem 6</button>
-        <button class="sem-btn" data-val="7" type="button">Sem 7</button>
-        <button class="sem-btn" data-val="8" type="button">Sem 8</button>
-      </div>
-      <input id="selectedSemester" name="semester" type="hidden" value=""/>
-    </div>
-
-    <!-- Subjects -->
-    <div class="section">
-      <label><span class="icon-badge">📚</span>Subjects</label>
-      <p class="hint">Add the subjects you are currently studying.</p>
-      <div class="subjects-box">
-        <div id="subjectsContainer"></div>
-        <input id="subjectInput" placeholder="Enter a subject and press Enter" type="text"/>
-      </div>
-      <input id="subjectsList" name="subjects" type="hidden" value=""/>
-    </div>
-
-    <!-- Learning Goals -->
-    <div class="section">
-      <label><span class="icon-badge">🎯</span>Learning Goals</label>
-      <p class="hint">Choose up to 3 goals.</p>
-      <div class="goals">
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="understand"/>
-          <span>Understand concepts</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="exams"/>
-          <span>Prepare for exams</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="grades"/>
-          <span>Improve grades</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="practice"/>
-          <span>Practice questions</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="revise"/>
-          <span>Revise faster</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="plan"/>
-          <span>Plan my studies</span>
-        </label>
-        <label class="goal-card">
-          <input class="goal-checkbox" name="goals" type="checkbox" value="fundamentals"/>
-          <span>Build strong fundamentals</span>
-        </label>
-      </div>
-    </div>
-
-    <div class="footer-action">
-      <button class="primary-btn" type="submit">
-        Continue &#8594;
-      </button>
-    </div>
-
-  </form>
 </main>
 
-<script>
-  // ===== Semester Selection =====
-  const semBtns = document.querySelectorAll('.sem-btn');
-  const semInput = document.getElementById('selectedSemester');
-  semBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      semBtns.forEach(b => b.classList.remove('selected'));
-      btn.classList.add('selected');
-      semInput.value = btn.dataset.val;
-    });
-  });
-
-  // ===== Subjects (tag input) =====
-  const subjectInput = document.getElementById('subjectInput');
-  const subjectsContainer = document.getElementById('subjectsContainer');
-  const subjectsHidden = document.getElementById('subjectsList');
-  let subjects = [];
-
-  function renderSubjects() {
-    subjectsContainer.innerHTML = '';
-    subjects.forEach((subj, index) => {
-      const span = document.createElement('span');
-      span.className = 'chip';
-      span.appendChild(document.createTextNode(subj + ' '));
-      const removeBtn = document.createElement('button');
-      removeBtn.type = 'button';
-      removeBtn.dataset.index = index;
-      removeBtn.innerHTML = '&times;';
-      span.appendChild(removeBtn);
-      subjectsContainer.appendChild(span);
-    });
-    subjectsHidden.value = subjects.join(',');
-  }
-
-  function addTypedSubject() {
-    const val = subjectInput.value.trim();
-    if (val && !subjects.includes(val)) {
-      subjects.push(val);
-      subjectInput.value = '';
-      renderSubjects();
-    }
-  }
-
-  subjectInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') {
-      e.preventDefault();
-      addTypedSubject();
-    }
-  });
-
-  subjectsContainer.addEventListener('click', (e) => {
-    const btn = e.target.closest('button');
-    if (btn) {
-      const index = parseInt(btn.dataset.index);
-      subjects.splice(index, 1);
-      renderSubjects();
-    }
-  });
-
-  // ===== Learning Goals (max 3) =====
-  const goalCards = document.querySelectorAll('.goal-card');
-  goalCards.forEach(card => {
-    const checkbox = card.querySelector('input[type="checkbox"]');
-    checkbox.addEventListener('change', () => {
-      if (checkbox.checked) {
-        card.classList.add('selected');
-      } else {
-        card.classList.remove('selected');
-      }
-      const checkedCount = document.querySelectorAll('input[name="goals"]:checked').length;
-      goalCards.forEach(c => {
-        const box = c.querySelector('input[type="checkbox"]');
-        if (checkedCount >= 3 && !box.checked) {
-          box.disabled = true;
-          c.classList.add('disabled');
-        } else {
-          box.disabled = false;
-          c.classList.remove('disabled');
-        }
-      });
-    });
-  });
-
-  // ===== Load sample or previously saved profile =====
-  (function loadProfile() {
-    const isDemo = new URLSearchParams(window.location.search).get('demo') === '1'
-      || sessionStorage.getItem('luminaDemoMode') === 'true';
-    const demoProfile = {
-      fullName: 'Aarav Demo',
-      course: 'B.Sc. Computer Science',
-      semester: '6',
-      subjects: ['Data Structures', 'Database Management Systems', 'Python', 'Computer Networks'],
-      goals: ['understand', 'exams', 'practice']
-    };
-    let saved = null;
-    try {
-      saved = isDemo ? demoProfile : JSON.parse(localStorage.getItem('luminaProfile') || 'null');
-    } catch (err) {
-      saved = isDemo ? demoProfile : null;
-    }
-    if (!saved) return;
-
-    document.getElementById('fullName').value = saved.fullName || '';
-    document.getElementById('course').value = saved.course || '';
-
-    if (saved.semester) {
-      semInput.value = String(saved.semester);
-      semBtns.forEach(b => {
-        if (b.dataset.val === String(saved.semester)) b.classList.add('selected');
-      });
-    }
-
-    if (Array.isArray(saved.subjects)) {
-      subjects = saved.subjects.slice();
-      renderSubjects();
-    }
-
-    if (Array.isArray(saved.goals)) {
-      document.querySelectorAll('input[name="goals"]').forEach(box => {
-        if (saved.goals.includes(box.value)) {
-          box.checked = true;
-          box.dispatchEvent(new Event('change'));
-        }
-      });
-    }
-  })();
-
-  // ===== Form Submission (save, then go to dashboard) =====
-  document.getElementById('profileForm').addEventListener('submit', function (e) {
-    e.preventDefault();
-
-    // Add the subject that is typed but not yet added with Enter
-    addTypedSubject();
-
-    const profileData = {
-      fullName: document.getElementById('fullName').value.trim(),
-      course: document.getElementById('course').value.trim(),
-      semester: semInput.value,
-      subjects: subjects,
-      goals: Array.from(document.querySelectorAll('input[name="goals"]:checked'))
-                   .map(cb => cb.value)
-    };
-
-    // Save the profile so the dashboard and other study pages can read it
-    localStorage.setItem('luminaProfile', JSON.stringify(profileData));
-
-    window.location.href = 'dashboard.html';
-  });
-</script>
-
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
+<script src="js/profile-setup.js"></script>
 </body>
 </html>
