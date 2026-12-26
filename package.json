@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Lumina AI Study Coach - multi-user AI study app with Supabase Auth, Postgres, Storage and Gemini",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.13.0"
   },
   "scripts": {
     "start": "node server.js",
