@@ -94,8 +94,10 @@ test("server exposes the public login shell and protects AI endpoints", async ()
 
     const savedUrl = process.env.SUPABASE_URL;
     const savedKey = process.env.SUPABASE_ANON_KEY;
+    const savedAiKey = process.env.LUMINA_API_KEY;
     process.env.SUPABASE_URL = "https://example.supabase.co";
     process.env.SUPABASE_ANON_KEY = "test-anon-key";
+    process.env.LUMINA_API_KEY = "test-gemini-key";
     try {
       const chat = await fetch(base + "/api/chat", {
         method: "POST",
