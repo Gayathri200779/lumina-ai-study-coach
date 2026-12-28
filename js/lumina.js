@@ -216,6 +216,13 @@
       state.user = session.user;
       state.session = session;
       state.profile = await loadProfile(session.user);
+      if (!state.profile.onboarding_complete && !/profile-setup\.html$/.test(location.pathname)) {
+        sessionStorage.setItem("lumina_flash", "Please complete your profile to continue.");
+        location.replace("profile-setup.html");
+        const e = new Error("Redirecting to profile setup");
+        e.code = "AUTH_REDIRECT";
+        throw e;
+      }
       return { user: state.user, session: state.session, profile: state.profile };
     } catch (error) {
       if (error && error.code === "AUTH_REDIRECT") throw error;
@@ -223,6 +230,22 @@
       e.code = "AUTH_FAILED";
       throw e;
     }
+  }
+
+  /* Route a freshly signed-in user: complete profiles go to the app,
+     incomplete ones must finish Profile Setup first. */
+  async function routeAfterAuth(fallback) {
+    try {
+      const session = await getSession();
+      if (!session || !session.user) return;
+      if (!session.user.email_confirmed_at && !session.user.confirmed_at) return;
+      const profile = await loadProfile(session.user).catch(() => null);
+      if (!profile || !profile.onboarding_complete) {
+        location.replace("profile-setup.html");
+        return;
+      }
+      location.replace(fallback || "dashboard.html");
+    } catch (e) { /* stay on the current page */ }
   }
 
   async function signOut() {
@@ -396,6 +419,20 @@
     if (error && !/duplicate/i.test(error.message)) throw new Error(friendlyDbError(error));
     const current = Array.isArray(state.profile && state.profile.subjects) ? state.profile.subjects : [];
     const merged = [...new Set([...current, ...clean].map((n) => String(n).trim()).filter(Boolean))];
+    await saveProfile({ subjects: merged });
+    return merged;
+  }
+
+  /* Remove a subject from the subjects table AND the profile's saved list. */
+  async function removeSubject(name) {
+    if (!state.user) throw new Error("Not signed in.");
+    const clean = String(name || "").trim();
+    if (!clean) return Array.isArray(state.profile && state.profile.subjects) ? state.profile.subjects : [];
+    const { error } = await state.client.from("subjects").delete()
+      .eq("user_id", state.user.id).eq("name", clean);
+    if (error) throw new Error(friendlyDbError(error));
+    const current = Array.isArray(state.profile && state.profile.subjects) ? state.profile.subjects : [];
+    const merged = current.filter((n) => String(n).trim().toLowerCase() !== clean.toLowerCase());
     await saveProfile({ subjects: merged });
     return merged;
   }
@@ -1119,6 +1156,7 @@
     profile: () => state.profile,
     config: () => state.config,
     requireAuth: requireAuth,
+    routeAfterAuth: routeAfterAuth,
     boot: boot,
     safeNext: safeNext,
     loginRedirect: loginRedirect,
@@ -1139,6 +1177,7 @@
     saveProfile: saveProfile,
     getSubjectNames: getSubjectNames,
     addSubjects: addSubjects,
+    removeSubject: removeSubject,
     getProgressMap: getProgressMap,
     saveProgress: saveProgress,
     getReminders: getReminders,

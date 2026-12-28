@@ -46,7 +46,7 @@
     if (client.auth.onAuthStateChange) {
       client.auth.onAuthStateChange((event, session) => {
         if (event === "SIGNED_IN" && session) {
-          setTimeout(() => location.replace("profile-setup.html"), 300);
+          setTimeout(() => { Lumina.routeAfterAuth("dashboard.html"); }, 300);
         }
       });
     }
@@ -61,17 +61,17 @@
     try { session = await Lumina.getSession(); } catch (e) { /* handled below */ }
     if (session && session.user) {
       const next = query.get("next");
-      const target = next && /^[a-z0-9._-]+(\.html)?(\?.*)?$/i.test(next) ? next : "profile-setup.html";
+      const target = next && /^[a-z0-9._-]+(\.html)?(\?.*)?$/i.test(next) ? next : "dashboard.html";
       $("cbTitle").textContent = "Email verified!";
       $("cbText").textContent = "Your account is ready. Taking you to Lumina…";
-      location.replace(target);
+      await Lumina.routeAfterAuth(target);
       return;
     }
     // Give detectSessionInUrl a brief moment to finish parsing the fragment.
     setTimeout(async () => {
       try { session = await Lumina.getSession(); } catch (e) { session = null; }
       if (session && session.user) {
-        location.replace("profile-setup.html");
+        Lumina.routeAfterAuth("dashboard.html");
       } else {
         fail("This confirmation link is invalid or has expired. Try signing in, or sign up again to get a new verification email.");
       }

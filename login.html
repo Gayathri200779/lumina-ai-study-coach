@@ -211,7 +211,7 @@
         showMessage("Please verify your email before signing in. Check your inbox for the confirmation link.", "warn");
         return;
       }
-      location.replace(next);
+      await Lumina.routeAfterAuth(next);
     } catch (err) {
       const text = Lumina.friendlyAuthError(err);
       showMessage(text, "error");
@@ -245,7 +245,7 @@
       });
       if (error) throw error;
       if (data.session && data.session.user) {
-        location.replace("profile-setup.html");
+        await Lumina.routeAfterAuth(next);
         return;
       }
       $("signupForm").reset();
@@ -302,7 +302,7 @@
     try {
       const session = await Lumina.getSession();
       if (session && session.user && (session.user.email_confirmed_at || session.user.confirmed_at)) {
-        location.replace(next);
+        await Lumina.routeAfterAuth(next);
       }
     } catch (e) { /* stay on login */ }
   }

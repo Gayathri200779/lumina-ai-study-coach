@@ -2,6 +2,8 @@
   "use strict";
   let subjects = [];
   let profile = null;
+  let editingIndex = -1;
+  let saveTimer = null;
 
   function status(message, type) {
     const box = document.getElementById("profileStatus");
@@ -12,39 +14,110 @@
     box.textContent = message;
   }
 
+  function persistSubjects() {
+    clearTimeout(saveTimer);
+    saveTimer = setTimeout(async () => {
+      try {
+        await Lumina.saveProfile({ subjects: subjects });
+      } catch (error) {
+        status(error.message || "Could not save subjects.", "error");
+      }
+    }, 350);
+  }
+
   function renderSubjects() {
     const wrap = document.getElementById("subjectChips");
     wrap.innerHTML = "";
     if (!subjects.length) {
-      wrap.innerHTML = '<span class="muted small">No subjects yet. Add your current subjects above.</span>';
+      const empty = document.createElement("span");
+      empty.className = "muted small";
+      empty.textContent = "No subjects yet. Type a subject above and press Add.";
+      wrap.appendChild(empty);
       return;
     }
     subjects.forEach((name, index) => {
-      const chip = document.createElement("button");
-      chip.type = "button";
-      chip.className = "chip";
-      chip.title = "Remove " + name;
-      chip.textContent = name + "  ×";
-      chip.addEventListener("click", () => {
-        subjects.splice(index, 1);
-        renderSubjects();
-      });
+      const chip = document.createElement("span");
+      chip.className = "subject-chip";
+
+      const label = document.createElement("span");
+      label.className = "chip-name";
+      label.textContent = name;
+      chip.appendChild(label);
+
+      const editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.setAttribute("aria-label", "Edit " + name);
+      editBtn.title = "Edit subject";
+      editBtn.textContent = "✎";
+      editBtn.addEventListener("click", () => startEdit(index));
+      chip.appendChild(editBtn);
+
+      const removeBtn = document.createElement("button");
+      removeBtn.type = "button";
+      removeBtn.className = "chip-remove";
+      removeBtn.setAttribute("aria-label", "Remove " + name);
+      removeBtn.title = "Remove subject";
+      removeBtn.textContent = "✕";
+      removeBtn.addEventListener("click", () => removeSubjectAt(index));
+      chip.appendChild(removeBtn);
+
       wrap.appendChild(chip);
     });
   }
 
-  function addTypedSubject() {
+  function resetSubjectEditor() {
+    editingIndex = -1;
     const input = document.getElementById("subjectInput");
-    const value = input.value.trim();
-    if (!value) return;
+    const btn = document.getElementById("addSubjectBtn");
+    input.value = "";
+    btn.textContent = "Add subject";
+  }
+
+  function startEdit(index) {
+    editingIndex = index;
+    const input = document.getElementById("subjectInput");
+    const btn = document.getElementById("addSubjectBtn");
+    input.value = subjects[index];
+    btn.textContent = "Update subject";
+    input.focus();
+  }
+
+  function commitSubjectEditor() {
+    const input = document.getElementById("subjectInput");
+    const value = input.value.trim().slice(0, 120);
+    if (!value) { resetSubjectEditor(); return; }
+    if (editingIndex >= 0) {
+      const duplicate = subjects.some((s, i) => i !== editingIndex && s.toLowerCase() === value.toLowerCase());
+      if (duplicate) { Lumina.toast("That subject is already listed.", "warn"); return; }
+      subjects[editingIndex] = value;
+      resetSubjectEditor();
+      renderSubjects();
+      persistSubjects();
+      return;
+    }
     if (subjects.some((s) => s.toLowerCase() === value.toLowerCase())) {
       Lumina.toast("That subject is already listed.", "warn");
       input.value = "";
       return;
     }
-    subjects.push(value.slice(0, 120));
-    input.value = "";
+    subjects.push(value);
+    resetSubjectEditor();
     renderSubjects();
+    persistSubjects();
+  }
+
+  async function removeSubjectAt(index) {
+    const removed = subjects.splice(index, 1)[0];
+    renderSubjects();
+    try {
+      subjects = await Lumina.removeSubject(removed);
+      renderSubjects();
+      Lumina.toast("Subject removed.", "ok");
+    } catch (error) {
+      subjects.splice(index, 0, removed);
+      renderSubjects();
+      status(error.message || "Could not remove the subject.", "error");
+    }
   }
 
   function applyGoalsLimit() {
@@ -79,9 +152,11 @@
     const ctx = await Lumina.boot("profile");
     if (!ctx) return;
     document.querySelectorAll('input[name="goals"]').forEach((box) => box.addEventListener("change", applyGoalsLimit));
-    document.getElementById("addSubjectBtn").addEventListener("click", addTypedSubject);
-    document.getElementById("subjectInput").addEventListener("keydown", (e) => {
-      if (e.key === "Enter" || e.key === ",") { e.preventDefault(); addTypedSubject(); }
+    document.getElementById("addSubjectBtn").addEventListener("click", commitSubjectEditor);
+    const subjectInput = document.getElementById("subjectInput");
+    subjectInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === ",") { e.preventDefault(); commitSubjectEditor(); }
+      if (e.key === "Escape") { resetSubjectEditor(); }
     });
     document.getElementById("signOutBtn").addEventListener("click", Lumina.signOut);
 
@@ -90,15 +165,19 @@
     let names = [];
     try { names = await Lumina.getSubjectNames(); } catch (e) { names = subjects; }
     const merged = [...new Set([...subjects, ...names])];
-    if (merged.length !== subjects.length) { subjects = merged; renderSubjects(); }
+    if (merged.length !== subjects.length) {
+      subjects = merged;
+      renderSubjects();
+      persistSubjects();
+    }
 
     if (!ctx.profile.onboarding_complete && !ctx.profile.course) {
-      status("Welcome to Lumina! Complete your profile so your dashboard can be personalised.", "warn");
+      status("Welcome to Lumina! Add at least one subject, then save your profile to unlock your dashboard.", "warn");
     }
 
     document.getElementById("profileForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      addTypedSubject();
+      commitSubjectEditor();
       const fullName = document.getElementById("fullName").value.trim();
       const course = document.getElementById("course").value.trim();
       const semester = document.getElementById("semester").value;
@@ -113,6 +192,7 @@
       button.textContent = "Saving…";
       status("", "");
       try {
+        await Lumina.addSubjects(subjects);
         const saved = await Lumina.saveProfile({
           full_name: fullName.slice(0, 120),
           course: course.slice(0, 160),
@@ -122,10 +202,10 @@
           daily_study_minutes: dailyMinutes,
           onboarding_complete: true,
         });
-        await Lumina.addSubjects(subjects);
         fillForm(saved);
         status("Profile saved to your account. It will be available on every device you sign in from.", "ok");
-        Lumina.toast("Profile saved");
+        Lumina.toast("Profile saved", "ok");
+        setTimeout(() => { location.replace("dashboard.html"); }, 900);
       } catch (error) {
         status(error.message || "Could not save your profile.", "error");
       } finally {
