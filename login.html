@@ -3,93 +3,312 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<title>Sign In - Lumina AI Coach</title>
+<title>Sign In · Lumina AI Study Coach</title>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
-<link href="login.css" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
 </head>
-<body>
+<body class="lumina-app">
+<main class="auth-page">
+  <div class="auth-shell">
+    <aside class="auth-side">
+      <div>
+        <a class="lumina-brand" href="index.html" style="color:#fff"><span class="leaf" aria-hidden="true">🌿</span><span>Lumina AI Study Coach</span></a>
+        <h2>Study smarter, one calm session at a time.</h2>
+        <p>Your notes, planner, flashcards and AI coach saved securely to your own private account.</p>
+        <ul>
+          <li>✨ AI explanations, summaries, quizzes and flashcards</li>
+          <li>📄 Ask questions directly from your own PDFs</li>
+          <li>🗓️ Personalised planner and smart revision reminders</li>
+          <li>📈 Progress insights and weak-topic detection</li>
+        </ul>
+      </div>
+      <div class="device-note" style="color:rgba(245,250,244,.75)">Sign in on any device to access your study space.</div>
+    </aside>
 
-<header class="header">
-  <div class="logo">
-    <span>🌿</span>
-    <span>Lumina AI Coach</span>
-  </div>
-</header>
-
-<main class="main">
-  <div class="auth-card">
-
-    <div class="card-header">
-      <h1>Welcome Back!</h1>
-      <p>Sign in to continue your learning journey with Lumina AI Coach.</p>
-    </div>
-
-    <div class="demo-credentials" role="note" aria-label="Teacher demonstration login">
-      <strong>Teacher demo account</strong>
-      <span>Email: <code>demo@lumina.study</code></span>
-      <span>Password: <code>Lumina@2026</code></span>
-      <button class="google-btn" id="fillDemoBtn" type="button">Use demo credentials</button>
-    </div>
-
-    <form id="loginForm">
-      <div class="field">
-        <label for="email">Email</label>
-        <input id="email" placeholder="Enter your email" type="email" required/>
+    <section class="auth-form">
+      <div class="auth-tabs" role="tablist" aria-label="Authentication">
+        <button type="button" role="tab" id="tabSignIn" class="active" aria-selected="true" data-panel="signinPanel">Sign in</button>
+        <button type="button" role="tab" id="tabSignUp" aria-selected="false" data-panel="signupPanel">Create account</button>
       </div>
 
-      <div class="field">
-        <label for="password">Password</label>
-        <div class="password-wrapper">
-          <input id="password" placeholder="Enter your password" type="password" required/>
-          <button aria-label="Toggle password visibility" class="toggle-password" id="togglePassword" type="button">👁</button>
+      <div id="authMessage" class="notice" hidden role="alert"></div>
+
+      <!-- Sign in -->
+      <div class="auth-panel active" id="signinPanel" role="tabpanel" aria-labelledby="tabSignIn">
+        <h1>Welcome back</h1>
+        <p class="small" style="color:var(--muted);margin-top:0">Sign in to continue your learning journey.</p>
+        <form id="signinForm" novalidate>
+          <div class="field">
+            <label for="signinEmail">Email</label>
+            <input id="signinEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>
+          </div>
+          <div class="field">
+            <label for="signinPassword">Password</label>
+            <div class="password-wrapper">
+              <input id="signinPassword" name="password" type="password" autocomplete="current-password" placeholder="Your password" required/>
+              <button type="button" class="toggle-password" aria-label="Show password" data-toggle="signinPassword">👁</button>
+            </div>
+          </div>
+          <div class="form-row auth-links">
+            <span></span>
+            <button type="button" class="link-btn" id="showForgot">Forgot password?</button>
+          </div>
+          <button class="submit-btn btn primary" type="submit" id="signinBtn" style="width:100%">Sign in</button>
+        </form>
+        <div class="auth-links">
+          <span class="small">New to Lumina?</span>
+          <button type="button" class="link-btn" data-goto="signupPanel">Create a free account</button>
         </div>
       </div>
 
-      <div class="form-row">
-        <label class="remember-me">
-          <input type="checkbox"/>
-          Remember me
-        </label>
+      <!-- Sign up -->
+      <div class="auth-panel" id="signupPanel" role="tabpanel" aria-labelledby="tabSignUp">
+        <h1>Create your account</h1>
+        <p class="small" style="color:var(--muted);margin-top:0">Every student gets a private, clean study space.</p>
+        <form id="signupForm" novalidate>
+          <div class="field">
+            <label for="signupName">Full name</label>
+            <input id="signupName" name="name" type="text" autocomplete="name" placeholder="e.g. Priya Sharma" maxlength="120" required/>
+          </div>
+          <div class="field">
+            <label for="signupEmail">Email</label>
+            <input id="signupEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>
+          </div>
+          <div class="field">
+            <label for="signupPassword">Password</label>
+            <div class="password-wrapper">
+              <input id="signupPassword" name="password" type="password" autocomplete="new-password" placeholder="At least 8 characters" minlength="8" required/>
+              <button type="button" class="toggle-password" aria-label="Show password" data-toggle="signupPassword">👁</button>
+            </div>
+            <p class="small" style="color:var(--muted);margin:6px 0 0">Use at least 8 characters with a mix of letters and numbers.</p>
+          </div>
+          <div class="field">
+            <label for="signupConfirm">Confirm password</label>
+            <input id="signupConfirm" name="confirm" type="password" autocomplete="new-password" placeholder="Repeat your password" minlength="8" required/>
+          </div>
+          <button class="submit-btn btn primary" type="submit" id="signupBtn" style="width:100%">Create account</button>
+        </form>
+        <div class="auth-links">
+          <span class="small">Already have an account?</span>
+          <button type="button" class="link-btn" data-goto="signinPanel">Sign in</button>
+        </div>
       </div>
 
-      <button class="submit-btn" type="submit">
-        Sign In &#8594;
-      </button>
-    </form>
+      <!-- Forgot password -->
+      <div class="auth-panel" id="forgotPanel" role="tabpanel">
+        <h1>Reset your password</h1>
+        <p class="small" style="color:var(--muted);margin-top:0">Enter your account email and we will send you a secure reset link.</p>
+        <form id="forgotForm" novalidate>
+          <div class="field">
+            <label for="forgotEmail">Email</label>
+            <input id="forgotEmail" name="email" type="email" autocomplete="email" placeholder="you@example.com" required/>
+          </div>
+          <button class="submit-btn btn primary" type="submit" id="forgotBtn" style="width:100%">Send reset link</button>
+        </form>
+        <div class="auth-links">
+          <button type="button" class="link-btn" data-goto="signinPanel">← Back to sign in</button>
+        </div>
+      </div>
 
-    <div class="card-footer">
-      Use the teacher demo account above to explore Lumina AI Study Coach.
-    </div>
+      <div id="verifyHelp" class="notice warn" hidden style="margin-top:16px">
+        <span>Still waiting for your verification email?</span>
+        <button type="button" class="link-btn" id="resendBtn">Resend verification email</button>
+      </div>
 
+      <p class="footer-note">Protected by Supabase Auth · Your study data is private to your account.</p>
+    </section>
   </div>
 </main>
 
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
 <script>
-  const DEMO_EMAIL = 'demo@lumina.study';
-  const DEMO_PASSWORD = 'Lumina@2026';
+(function () {
+  "use strict";
+  const $ = (id) => document.getElementById(id);
+  const msgBox = $("authMessage");
+  const next = Lumina.safeNext("dashboard.html");
+  const params = new URLSearchParams(location.search);
+  let supabase = null;
 
-  document.getElementById('togglePassword').addEventListener('click', function () {
-    const pw = document.getElementById('password');
-    pw.type = pw.type === 'password' ? 'text' : 'password';
+  function showMessage(text, type) {
+    if (!text) { msgBox.hidden = true; msgBox.textContent = ""; return; }
+    msgBox.hidden = false;
+    msgBox.className = "notice " + (type || "info");
+    msgBox.textContent = text;
+  }
+
+  function showPanel(panelId) {
+    document.querySelectorAll(".auth-panel").forEach((p) => p.classList.toggle("active", p.id === panelId));
+    document.querySelectorAll(".auth-tabs button").forEach((b) => {
+      const active = b.dataset.panel === panelId;
+      b.classList.toggle("active", active);
+      b.setAttribute("aria-selected", String(active));
+    });
+    if (panelId === "forgotPanel") {
+      $("forgotEmail").value = $("forgotEmail").value || $("signinEmail").value;
+      $("forgotEmail").focus();
+    }
+  }
+
+  function setBusy(btn, busy, busyLabel, idleLabel) {
+    btn.disabled = busy;
+    btn.textContent = busy ? busyLabel : idleLabel;
+  }
+
+  function hashError() {
+    const hash = new URLSearchParams(location.hash.replace(/^#/, ""));
+    return hash.get("error_description") || params.get("error_description") || "";
+  }
+
+  document.querySelectorAll(".auth-tabs button").forEach((b) => {
+    b.addEventListener("click", () => { showMessage(""); showPanel(b.dataset.panel); });
+  });
+  document.querySelectorAll("[data-goto]").forEach((b) => {
+    b.addEventListener("click", () => { showMessage(""); showPanel(b.dataset.goto); });
+  });
+  $("showForgot").addEventListener("click", () => { showMessage(""); showPanel("forgotPanel"); });
+  document.querySelectorAll("[data-toggle]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const input = $(b.dataset.toggle);
+      input.type = input.type === "password" ? "text" : "password";
+      b.setAttribute("aria-label", input.type === "password" ? "Show password" : "Hide password");
+    });
   });
 
-  document.getElementById('fillDemoBtn').addEventListener('click', function () {
-    document.getElementById('email').value = DEMO_EMAIL;
-    document.getElementById('password').value = DEMO_PASSWORD;
+  $("resendBtn").addEventListener("click", async () => {
+    const email = ($("signinEmail").value || $("forgotEmail").value || "").trim().toLowerCase();
+    if (!email) { showPanel("signinPanel"); showMessage("Enter your email address first, then tap resend.", "warn"); return; }
+    try {
+      const { error } = await supabase.auth.resend({
+        type: "signup",
+        email: email,
+        options: { emailRedirectTo: location.origin + "/auth-callback.html" },
+      });
+      if (error) throw error;
+      showMessage("Verification email resent to " + email + ". Please check your inbox and spam folder.", "ok");
+    } catch (e) {
+      showMessage(Lumina.friendlyAuthError(e), "error");
+    }
   });
 
-  document.getElementById('loginForm').addEventListener('submit', function (e) {
+  $("signinForm").addEventListener("submit", async (e) => {
     e.preventDefault();
-    const email = document.getElementById('email').value.trim().toLowerCase();
-    const password = document.getElementById('password').value;
-    if (email !== DEMO_EMAIL || password !== DEMO_PASSWORD) {
-      alert('Please use the teacher demo email and password shown on this page.');
+    showMessage("");
+    const email = $("signinEmail").value.trim().toLowerCase();
+    const password = $("signinPassword").value;
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) { showMessage("Please enter a valid email address.", "error"); return; }
+    if (!password) { showMessage("Please enter your password.", "error"); return; }
+    const btn = $("signinBtn");
+    setBusy(btn, true, "Signing in…", "Sign in");
+    try {
+      const { data, error } = await supabase.auth.signInWithPassword({ email: email, password: password });
+      if (error) throw error;
+      if (!data.session || !data.session.user) throw new Error("Could not start a session. Please try again.");
+      if (!data.session.user.email_confirmed_at && !data.session.user.confirmed_at) {
+        await supabase.auth.signOut();
+        $("verifyHelp").hidden = false;
+        showMessage("Please verify your email before signing in. Check your inbox for the confirmation link.", "warn");
+        return;
+      }
+      location.replace(next);
+    } catch (err) {
+      const text = Lumina.friendlyAuthError(err);
+      showMessage(text, "error");
+      if (/verify your email/i.test(text)) $("verifyHelp").hidden = false;
+    } finally {
+      setBusy(btn, false, "Signing in…", "Sign in");
+    }
+  });
+
+  $("signupForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showMessage("");
+    const fullName = $("signupName").value.trim();
+    const email = $("signupEmail").value.trim().toLowerCase();
+    const password = $("signupPassword").value;
+    const confirm = $("signupConfirm").value;
+    if (fullName.length < 2) { showMessage("Please enter your full name.", "error"); return; }
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) { showMessage("Please enter a valid email address.", "error"); return; }
+    if (password.length < 8) { showMessage("Password must be at least 8 characters.", "error"); return; }
+    if (password !== confirm) { showMessage("The passwords do not match.", "error"); return; }
+    const btn = $("signupBtn");
+    setBusy(btn, true, "Creating account…", "Create account");
+    try {
+      const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+        options: {
+          data: { full_name: fullName },
+          emailRedirectTo: location.origin + "/auth-callback.html",
+        },
+      });
+      if (error) throw error;
+      if (data.session && data.session.user) {
+        location.replace("profile-setup.html");
+        return;
+      }
+      $("signupForm").reset();
+      showMessage("Account created! We sent a verification link to " + email + ". Open that link to activate your account, then sign in.", "ok");
+      $("verifyHelp").hidden = false;
+      $("signinEmail").value = email;
+      setTimeout(() => showPanel("signinPanel"), 1200);
+    } catch (err) {
+      showMessage(Lumina.friendlyAuthError(err), "error");
+    } finally {
+      setBusy(btn, false, "Creating account…", "Create account");
+    }
+  });
+
+  $("forgotForm").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    showMessage("");
+    const email = $("forgotEmail").value.trim().toLowerCase();
+    if (!email || !/^\S+@\S+\.\S+$/.test(email)) { showMessage("Please enter a valid email address.", "error"); return; }
+    const btn = $("forgotBtn");
+    setBusy(btn, true, "Sending…", "Send reset link");
+    try {
+      const { error } = await supabase.auth.resetPasswordForEmail(email, {
+        redirectTo: location.origin + "/reset-password.html",
+      });
+      if (error) throw error;
+      showMessage("If an account exists for " + email + ", a password reset link is on its way. Check your inbox and spam folder.", "ok");
+    } catch (err) {
+      showMessage(Lumina.friendlyAuthError(err), "error");
+    } finally {
+      setBusy(btn, false, "Sending…", "Send reset link");
+    }
+  });
+
+  async function start() {
+    try {
+      await Lumina.init();
+      supabase = Lumina.client();
+    } catch (err) {
+      showMessage(err.message || "Lumina is not configured yet.", "error");
       return;
     }
-    sessionStorage.setItem('luminaDemoMode', 'true');
-    window.location.href = 'profile-setup.html?demo=1';
-  });
-</script>
 
+    const flash = sessionStorage.getItem("lumina_flash");
+    sessionStorage.removeItem("lumina_flash");
+    if (flash) showMessage(flash, "ok");
+    if (params.get("verify") === "1") $("verifyHelp").hidden = false;
+
+    const err = hashError();
+    if (err) showMessage(decodeURIComponent(err.replace(/\+/g, " ")), "error");
+
+    if (params.get("mode") === "signup") showPanel("signupPanel");
+
+    try {
+      const session = await Lumina.getSession();
+      if (session && session.user && (session.user.email_confirmed_at || session.user.confirmed_at)) {
+        location.replace(next);
+      }
+    } catch (e) { /* stay on login */ }
+  }
+
+  start();
+})();
+</script>
 </body>
 </html>

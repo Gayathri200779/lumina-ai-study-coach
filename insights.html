@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><title>Learning Insights · Lumina</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/><link href="css/app.css" rel="stylesheet"/></head>
+<body>
+<main class="lumina-page">
+  <header class="page-head"><div><span class="eyebrow">Your learning data</span><h1>Learning Progress Insights</h1><p class="muted small">See your quiz performance, subject progress, revision load and AI-detected weak topics in one place.</p></div><div class="row-end"><a class="btn btn-sm btn-soft" href="quiz.html">Take a quiz</a><a class="btn btn-sm btn-soft" href="dashboard.html">Dashboard</a></div></header>
+  <section class="bento">
+    <article class="bento-card span-3"><div class="stat-big" id="inAvg">—</div><div class="stat-label">Average quiz score</div></article>
+    <article class="bento-card span-3"><div class="stat-big" id="inAttempts">0</div><div class="stat-label">Quizzes attempted</div></article>
+    <article class="bento-card span-3"><div class="stat-big" id="inPlan">0%</div><div class="stat-label">Planner completion</div></article>
+    <article class="bento-card span-3"><div class="stat-big" id="inDue">0</div><div class="stat-label">Flashcards due now</div></article>
+
+    <article class="bento-card span-6"><h2 class="section-title">Subject progress</h2><p class="small muted" style="margin:4px 0 10px">Completed study units per subject.</p><div id="inProgress"></div></article>
+    <article class="bento-card span-6"><h2 class="section-title">Quiz performance by subject</h2><p class="small muted" style="margin:4px 0 10px">Average score across your saved attempts.</p><div id="inQuizBars"></div></article>
+
+    <article class="bento-card span-12 glass">
+      <div class="row-between"><div><h2 class="section-title">Weak topic detection</h2><p class="small muted" style="margin:4px 0 0">Gemini analyses your quiz mistakes, progress and flashcard difficulty to suggest what to revise next.</p></div><button class="btn btn-primary" id="weakBtn" type="button">Analyse my weak topics</button></div>
+      <div class="notice" id="weakNotice" hidden style="margin-top:10px"></div>
+      <div id="weakArea" style="margin-top:12px"><div class="empty-state"><span>🔎</span><h3>No analysis yet</h3><p>Click Analyse to get personalised weak topics and revision activities from Gemini.</p></div></div>
+    </article>
+
+    <article class="bento-card span-7"><h2 class="section-title">Recent quiz attempts</h2><div id="inAttemptList" class="list-stack" style="margin-top:10px"></div></article>
+    <article class="bento-card span-5"><h2 class="section-title">Study activity summary</h2><div id="inSummary" class="list-stack" style="margin-top:10px"></div></article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script><script src="js/lumina.js"></script><script src="js/ui.js"></script><script src="js/insights-page.js"></script>
+</body></html>

@@ -1,117 +1,60 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#eefdef">
-  <title>Lumina AI Coach - My Notes</title>
-
-  <link rel="stylesheet" href="./my-notes.css">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script src="./demo-data.js"></script>
-  <script src="./my-notes.js" defer></script>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>My Notes · Lumina AI Study Coach</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="css/app.css" rel="stylesheet"/>
 </head>
 <body>
-  <header class="navbar">
-    <a href="dashboard.html" class="logo">🌿 Lumina AI Coach</a>
-
-    <a href="dashboard.html" class="home-btn" aria-label="Home">
-      <span aria-hidden="true">⌂</span> Home
-    </a>
-
-    <div class="nav-icons">
-      <div class="avatar" aria-label="Profile">👤</div>
+<main class="lumina-page">
+  <header class="page-head">
+    <div>
+      <span class="eyebrow">Cloud notes</span>
+      <h1>My Notes</h1>
+      <p class="muted small">Every note is saved to your private account and synced across your devices.</p>
+    </div>
+    <div class="row-end">
+      <button class="btn btn-primary" type="button" id="newNoteBtn">+ New note</button>
     </div>
   </header>
 
-  <main class="container">
-    <div class="top-row">
-      <div>
-        <h1>My Notes 📝</h1>
-        <p class="subtitle">Keep your important study notes in one place.</p>
+  <section class="bento">
+    <article class="bento-card span-5 glass" id="editorCard">
+      <div class="row-between">
+        <h2 class="section-title" id="editorTitle">New note</h2>
+        <button class="btn btn-ghost btn-sm" type="button" id="cancelEditBtn" hidden>Cancel</button>
       </div>
-
-      <label class="search-box">
-        <span class="search-icon" aria-hidden="true">🔍</span>
-        <input
-          type="search"
-          id="searchInput"
-          placeholder="Search titles, notes or subjects..."
-          aria-label="Search notes">
-      </label>
-    </div>
-
-    <button class="create-btn" id="createNoteBtn" type="button">
-      + Create Note
-    </button>
-
-    <div class="section-heading">
-      <h2 class="section-title">My Subjects</h2>
-
-      <select id="subjectFilter" class="subject-filter" aria-label="Filter notes by subject">
-        <option value="">All Subjects</option>
-      </select>
-    </div>
-
-    <div class="subjects-grid" id="subjectsGrid"></div>
-  </main>
-
-  <div class="modal" id="noteModal" role="dialog"
-       aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal-card">
-      <div class="modal-heading">
-        <div>
-          <h2 id="modalTitle">Create a Note</h2>
-          <p>Keep your learning organized, one note at a time.</p>
+      <form id="noteForm" style="margin-top:12px">
+        <input type="hidden" id="noteId"/>
+        <div class="field"><label for="noteTitle">Title</label><input class="input" id="noteTitle" maxlength="300" required placeholder="e.g. Cell structure"/></div>
+        <div class="row">
+          <div class="field grow"><label for="noteSubject">Subject</label><input class="input" id="noteSubject" list="subjectOptions" maxlength="120" placeholder="e.g. Biology" required/></div>
+          <div class="field grow"><label for="noteUnit">Unit (optional)</label><input class="input" id="noteUnit" maxlength="120" placeholder="Unit 2"/></div>
         </div>
-
-        <button type="button" class="close-modal" id="closeModalBtn"
-                aria-label="Close popup">×</button>
-      </div>
-
-      <form id="noteForm">
-        <div class="form-group">
-          <label for="noteTitle">Note Title</label>
-          <input type="text" id="noteTitle" maxlength="120"
-                 placeholder="e.g. Introduction to NLP" required>
+        <datalist id="subjectOptions"></datalist>
+        <div class="field"><label for="noteContent">Content</label><textarea class="input" id="noteContent" rows="10" placeholder="Write your notes here. Markdown-style headings, bullets and **bold** are supported."></textarea></div>
+        <div class="row-end">
+          <button class="btn btn-soft" type="submit" id="saveNoteBtn">Save note</button>
         </div>
-
-        <div class="form-group">
-          <label for="noteSubject">Subject</label>
-          <input type="text" id="noteSubject" list="subjectOptions"
-                 maxlength="100"
-                 placeholder="e.g. Natural Language Processing" required>
-          <datalist id="subjectOptions"></datalist>
-        </div>
-
-        <div class="form-group">
-          <label for="noteContent">Note Content</label>
-          <textarea id="noteContent" maxlength="50000"
-                    placeholder="Write your study notes here..." required></textarea>
-        </div>
-
-        <div class="modal-actions">
-          <button type="button" class="cancel-btn" id="cancelModalBtn">
-            Cancel
-          </button>
-          <button type="submit" class="save-btn" id="saveNoteBtn">
-            Save Note
-          </button>
-        </div>
-
-        <p class="save-status" id="saveStatus" aria-live="polite"></p>
       </form>
-    </div>
-  </div>
+    </article>
 
-  <footer class="footer">
-    <div class="footer-logo">🌿 Lumina AI Coach</div>
-    <p class="footer-text">
-      Supporting your learning journey, one step at a time.
-    </p>
-  </footer>
+    <article class="bento-card span-7">
+      <div class="row-between" style="gap:10px;flex-wrap:wrap">
+        <input class="input grow" id="noteSearch" placeholder="Search notes…" aria-label="Search notes" style="min-width:180px"/>
+        <select class="input" id="noteFilter" aria-label="Filter by subject" style="max-width:200px"></select>
+      </div>
+      <div id="notesList" class="list-stack" style="margin-top:14px">
+        <div class="loading">Loading your notes…</div>
+      </div>
+    </article>
+  </section>
+</main>
+<script src="vendor/supabase.js"></script>
+<script src="js/lumina.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/notes-page.js"></script>
 </body>
 </html>
